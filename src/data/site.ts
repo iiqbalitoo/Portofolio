@@ -82,6 +82,17 @@ export const site = {
     sideNote: 'a curious mind ✳',
     vertical: 'FIGURE / 001 — IQB',
   },
+
+  /**
+   * Music configuration — no autoplay. User must click to play.
+   * Replace `src` with your own audio file path.
+   */
+  music: {
+    enabled: true,
+    title: 'Mr. Eclectic',
+    artist: ' Laufey',
+    src: '/assets/audio/mr-eclectic.mp3',
+  },
 } as const;
 
 export type ProjectId = (typeof site.projects)[number]['id'];

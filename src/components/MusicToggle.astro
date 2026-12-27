@@ -1,0 +1,91 @@
+---
+// MusicToggle.astro
+// Optional, user-triggered audio control. Never autoplay.
+import { site } from '../data/site';
+
+const { music } = site;
+
+if (!music?.enabled) {
+}
+---
+
+{music.enabled ? (
+  <button
+    class="music-toggle"
+    id="music-toggle"
+    aria-pressed="false"
+    aria-label="Toggle background music"
+  >
+    <span class="music-toggle__icon" aria-hidden="true">♪</span>
+    <span>music</span>
+  </button>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById('music-toggle');
+      if (!toggle) return;
+
+      let audio: HTMLAudioElement | null = null;
+      let playing = false;
+
+      toggle.addEventListener('click', () => {
+        if (!playing) {
+          if (!audio) {
+            audio = new Audio('{music.src}');
+            audio.loop = true;
+            audio.volume = 0.5;
+          }
+
+          audio!
+            .play()
+            .then(() => {
+              playing = true;
+              toggle.setAttribute('aria-pressed', 'true');
+              toggle.classList.add('music-toggle--on');
+            })
+            .catch((err: unknown) => {
+              console.warn('Audio playback failed:', err);
+            });
+        } else {
+          audio!.pause();
+          playing = false;
+          toggle.setAttribute('aria-pressed', 'false');
+          toggle.classList.remove('music-toggle--on');
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    .music-toggle {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: 3px solid var(--ink);
+      font: 700 0.85rem Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      box-shadow: 6px 6px 0 var(--ink);
+      cursor: pointer;
+    }
+    .music-toggle:hover {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .music-toggle:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+  </style>
+) : null}

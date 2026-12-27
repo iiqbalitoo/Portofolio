@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site';
 import '../styles/global.css';
+import MusicToggle from '../components/MusicToggle.astro';
 
 interface Props {
   title?: string;
@@ -39,5 +40,6 @@ const {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <MusicToggle />
   </body>
 </html>
