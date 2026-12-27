@@ -28,7 +28,7 @@ export const site = {
       desc: 'Platform pengaduan dan aspirasi mahasiswa BEM UPNVJ.',
       caption: 'Student Advocacy · Digital Platform',
       url: 'https://kemahasiswaan.tech',
-      image: '/assets/images/project-kem.svg',
+      image: '/assets/images/projects/kemahasiswaan-874.webp',
     },
     {
       id: 'samas',
@@ -36,7 +36,7 @@ export const site = {
       desc: 'Platform aspirasi mahasiswa dengan mode anonim dan pelacakan tiket.',
       caption: 'Student Voice · Anonymous Reporting',
       url: 'https://samas.my.id',
-      image: '/assets/images/project-samas.svg',
+      image: '/assets/images/projects/samas-1200.webp',
     },
   ],
 
