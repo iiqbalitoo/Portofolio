@@ -1,0 +1,37 @@
+---
+// WorkSection.astro
+// Project cards matching the reference design.
+import { site } from '../data/site';
+---
+
+<hr class="rule" />
+
+<section class="projects" id="projects">
+  <div class="project-heading">
+    <div>
+      <div class="micro">SELECTED WORK / 001—002</div>
+      <h2>Projects<span class="pink">.</span></h2>
+    </div>
+    <div class="annotation">A collection<br>of things made ↘</div>
+  </div>
+
+  {site.projects.map((project) => (
+    <article class="project-card">
+      <button class="preview" type="button" data-project={project.id} aria-label={`Preview ${project.title}`}>
+        <img src={project.image} alt={project.title} loading="lazy" decoding="async" width="600" height="400" />
+      </button>
+      <div class="project-title">
+        <span>{project.title}</span>
+        <button class="arrow" type="button" data-project={project.id} aria-label={`Open project details for ${project.title}`}>↗</button>
+      </div>
+      <div class="caption">{project.caption}</div>
+      <div class="project-info" id={`info-${project.id}`}>
+        {project.desc} <a href={project.url} target="_blank" rel="noreferrer">Visit website ↗</a>
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  /* Layout tokens are defined in global.css. */
+</style>

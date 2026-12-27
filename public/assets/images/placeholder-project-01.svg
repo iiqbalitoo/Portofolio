@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="p1Title p1Desc">
+  <title id="p1Title">Placeholder project — Untitled study no. 1</title>
+  <desc id="p1Desc">Placeholder illustration for an observational sketch exploring line weight and negative space.</desc>
+  <rect width="600" height="450" fill="#A9C8F5" />
+  <path d="M 50 50 Q 300 20 550 50 Q 580 200 550 400 Q 300 430 50 400 Q 20 200 50 50 Z" fill="none" stroke="#202A42" stroke-width="6" stroke-linejoin="round" />
+  <path d="M 100 150 Q 180 100 260 140 Q 340 180 420 140 Q 500 100 500 180" fill="none" stroke="#1746C8" stroke-width="5" stroke-linecap="round" />
+  <circle cx="200" cy="300" r="40" fill="#E9BFD0" opacity="0.7" />
+  <circle cx="400" cy="300" r="30" fill="#1746C8" opacity="0.8" />
+  <path d="M 80 380 Q 120 360 160 380 Q 200 400 240 380" fill="none" stroke="#202A42" stroke-width="4" stroke-linecap="round" />
+  <text x="300" y="400" font-family="cursive" font-size="18" fill="#202A42" text-anchor="middle" font-style="italic">placeholder</text>
+</svg>

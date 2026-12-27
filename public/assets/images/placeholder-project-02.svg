@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="p2Title p2Desc">
+  <title id="p2Title">Placeholder project — Rhythm in blue</title>
+  <desc id="p2Desc">Placeholder illustration for a music-inspired composition of abstract waveforms.</desc>
+  <rect width="600" height="450" fill="#F5F7F4" />
+  <path d="M 40 220 Q 100 150 160 220 Q 220 290 280 220 Q 340 150 400 220 Q 460 290 520 220 Q 580 150 560 220" fill="none" stroke="#1746C8" stroke-width="5" stroke-linecap="round" />
+  <path d="M 60 240 Q 120 180 180 240 Q 240 300 300 240 Q 360 180 420 240 Q 480 300 540 240" fill="none" stroke="#E9BFD0" stroke-width="4" stroke-linecap="round" />
+  <circle cx="200" cy="100" r="20" fill="#1746C8" />
+  <circle cx="400" cy="120" r="15" fill="#E9BFD0" />
+  <circle cx="300" cy="330" r="25" fill="#202A42" />
+  <text x="300" y="410" font-family="cursive" font-size="18" fill="#202A42" text-anchor="middle" font-style="italic">placeholder</text>
+</svg>

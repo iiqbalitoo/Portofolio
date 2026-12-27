@@ -1,0 +1,85 @@
+---
+// ProjectModal.astro
+// Modal for project previews matching the reference design.
+---
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="micro">SELECTED WORK / PROJECT PREVIEW</div>
+        <h3 id="modal-title">Project</h3>
+      </div>
+      <button class="close" id="close">CLOSE ✕</button>
+    </div>
+    <img id="modal-image" alt="Full project screenshot" />
+    <div class="modal-foot">
+      <span id="modal-description"></span>
+      <a class="visit" id="modal-link" href="#" target="_blank" rel="noreferrer">OPEN LIVE WEBSITE ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Project = {
+    title: string;
+    desc: string;
+    url: string;
+    image: string;
+  };
+
+  const projects: Record<string, Project> = {
+    kem: {
+      title: 'kemahasiswaan.tech',
+      desc: 'Student advocacy and complaint platform for BEM UPNVJ.',
+      url: 'https://kemahasiswaan.tech',
+      image: '/assets/images/project-kem.svg',
+    },
+    samas: {
+      title: 'samas.my.id',
+      desc: 'Anonymous student voice and ticket-tracking platform.',
+      url: 'https://samas.my.id',
+      image: '/assets/images/project-samas.svg',
+    },
+  };
+
+  const modal = document.getElementById('modal');
+  if (!modal) {
+    throw new Error('Modal element not found');
+  }
+
+  const modalTitle = document.getElementById('modal-title') as HTMLElement;
+  const modalDesc = document.getElementById('modal-description') as HTMLElement;
+  const modalImage = document.getElementById('modal-image') as HTMLImageElement;
+  const modalLink = document.getElementById('modal-link') as HTMLAnchorElement;
+  const closeBtn = document.getElementById('close') as HTMLButtonElement;
+
+  document.querySelectorAll<HTMLElement>('[data-project]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.project;
+      const p = projects[id ?? ''];
+      if (!p) return;
+      modalTitle.textContent = p.title;
+      modalDesc.textContent = p.desc;
+      modalImage.src = p.image;
+      modalLink.href = p.url;
+      modal.classList.add('show');
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('show');
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('show');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') modal.classList.remove('show');
+  });
+</script>
+
+<style>
+  /* Layout tokens are defined in global.css. */
+</style>

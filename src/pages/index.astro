@@ -1,0 +1,21 @@
+---
+// index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import WorkSection from '../components/WorkSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import Footer from '../components/Footer.astro';
+import ProjectModal from '../components/ProjectModal.astro';
+---
+
+<BaseLayout>
+  <main id="top">
+    <Header />
+    <Hero />
+    <WorkSection />
+    <AboutSection />
+    <Footer />
+    <ProjectModal />
+  </main>
+</BaseLayout>

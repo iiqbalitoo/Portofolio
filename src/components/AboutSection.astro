@@ -1,0 +1,31 @@
+---
+// AboutSection.astro
+// About and contact section matching the reference design.
+import { site } from '../data/site';
+---
+
+<hr class="rule" />
+
+<section class="about" id="about">
+  <div>
+    <div class="micro">{site.about.eyebrow}</div>
+    <h2 set:html={site.about.title} />
+  </div>
+  <div class="about-copy">{site.about.copy}</div>
+</section>
+
+<div class="contact" id="contact">
+  <div class="micro">{site.contact.eyebrow}</div>
+  <h2 set:html={site.contact.title} />
+  <button id="hello" type="button">{site.contact.button}</button>
+</div>
+
+<script>
+  document.getElementById('hello')?.addEventListener('click', () => {
+    alert('{site.contact.buttonAlert}');
+  });
+</script>
+
+<style>
+  /* Layout tokens are defined in global.css. */
+</style>

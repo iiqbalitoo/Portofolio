@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="p4Title p4Desc">
+  <title id="p4Title">Placeholder project — Ink on rice paper</title>
+  <desc id="p4Desc">Placeholder illustration for an ink wash study with organic, imperfect borders.</desc>
+  <rect width="600" height="450" fill="#F5F7F4" />
+  <path d="M 80 200 Q 160 120 240 200 Q 320 280 400 200 Q 480 120 560 200 Q 520 300 400 280 Q 280 320 160 280 Q 100 240 80 200 Z" fill="#E9BFD0" opacity="0.5" />
+  <path d="M 100 300 Q 140 260 180 300 Q 220 340 260 300" fill="none" stroke="#1746C8" stroke-width="5" stroke-linecap="round" />
+  <path d="M 340 300 Q 380 260 420 300 Q 460 340 500 300" fill="none" stroke="#202A42" stroke-width="5" stroke-linecap="round" />
+  <circle cx="200" cy="100" r="15" fill="#202A42" />
+  <circle cx="450" cy="130" r="12" fill="#1746C8" />
+  <text x="300" y="415" font-family="cursive" font-size="18" fill="#202A42" text-anchor="middle" font-style="italic">placeholder</text>
+</svg>

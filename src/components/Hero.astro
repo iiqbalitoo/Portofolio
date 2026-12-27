@@ -1,0 +1,36 @@
+---
+// Hero.astro
+// Expressive opening section matching the reference design.
+import { site } from '../data/site';
+---
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="kicker">{site.hero.kicker}</div>
+
+    <h1 set:html={site.hero.title} />
+
+    <div class="introline">
+      <div class="number">{site.hero.number}</div>
+      <div class="tagline" set:html={site.hero.tagline} />
+      <div class="blurb">{site.hero.blurb}</div>
+    </div>
+  </div>
+
+  <div class="portrait">
+    <img
+      src="/assets/images/character.svg"
+      alt="Illustrated portrait of Muhammad Iqbal Rizqullah"
+      width="800"
+      height="900"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="side-note">{site.hero.sideNote}</div>
+    <div class="vertical">{site.hero.vertical}</div>
+  </div>
+</section>
+
+<style>
+  /* Layout tokens are defined in global.css. */
+</style>

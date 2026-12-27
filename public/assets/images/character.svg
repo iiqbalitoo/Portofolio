@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" role="img" aria-labelledby="charTitle charDesc">
+  <title id="charTitle">Character illustration — Muhammad Iqbal Rizqullah</title>
+  <desc id="charDesc">Illustrated portrait of a person with dark curly hair, thick rectangular glasses, calm thoughtful expression, hand resting against cheek, dark blue sweater, soft blue background, pink decorative accents, handwritten labels "a curious mind" and "made of ideas".</desc>
+
+  <!-- Soft blue illustrated background -->
+  <rect width="800" height="900" fill="#A9C8F5" />
+  <circle cx="200" cy="200" r="180" fill="#ffffff" opacity="0.5" />
+  <circle cx="620" cy="720" r="200" fill="#ffffff" opacity="0.3" />
+  <circle cx="700" cy="180" r="120" fill="#E9BFD0" opacity="0.4" />
+
+  <!-- Decorative pink accents -->
+  <path d="M 120 780 Q 140 740 180 760 Q 220 780 200 820" fill="none" stroke="#E9BFD0" stroke-width="6" stroke-linecap="round" />
+  <path d="M 680 140 Q 720 100 760 120 Q 800 140 780 180" fill="none" stroke="#E9BFD0" stroke-width="6" stroke-linecap="round" />
+  <circle cx="100" cy="850" r="12" fill="#E9BFD0" />
+  <circle cx="740" cy="100" r="10" fill="#E9BFD0" />
+  <circle cx="760" cy="820" r="8" fill="#E9BFD0" />
+
+  <!-- Small stars -->
+  <g fill="#F5F7F4">
+    <path d="M 300 120 l 2 -4 l 5 -1 l -2 4 l -1 5 l 4 -2 l -4 -2 z" />
+    <path d="M 500 200 l 2 -4 l 5 -1 l -2 4 l -1 5 l 4 -2 l -4 -2 z" />
+    <path d="M 150 400 l 2 -4 l 5 -1 l -2 4 l -1 5 l 4 -2 l -4 -2 z" />
+    <path d="M 650 350 l 2 -4 l 5 -1 l -2 4 l -1 5 l 4 -2 l -4 -2 z" />
+    <path d="M 450 700 l 2 -4 l 5 -1 l -2 4 l -1 5 l 4 -2 l -4 -2 z" />
+  </g>
+
+  <!-- Hair: dark curly -->
+  <path d="M 220 180 Q 240 140 280 150 Q 320 160 340 200 Q 360 240 340 280 Q 320 320 280 310 Q 240 300 220 260 Q 200 220 220 180 Z" fill="#1a1a2e" />
+  <path d="M 280 150 Q 300 120 330 130 Q 360 140 370 170 Q 380 200 360 240 Q 340 280 300 270 Q 280 260 280 220 Z" fill="#1a1a2e" />
+  <path d="M 220 260 Q 200 280 190 310 Q 190 340 210 360 Q 230 380 250 370 Q 270 360 280 330 Q 280 300 260 280 Q 240 270 220 260 Z" fill="#1a1a2e" />
+  <path d="M 280 310 Q 300 330 320 320 Q 340 310 350 280 Q 340 260 320 250 Q 300 240 280 260 Q 280 290 280 310 Z" fill="#1a1a2e" />
+
+  <!-- Face -->
+  <ellipse cx="280" cy="290" rx="85" ry="100" fill="#F5F7F4" />
+  <path d="M 210 320 Q 230 360 280 370 Q 330 360 350 320" fill="none" stroke="#202A42" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Neck -->
+  <path d="M 245 390 L 245 430 L 315 430 L 315 390 Q 280 400 245 390 Z" fill="#F5F7F4" />
+
+  <!-- Sweater: dark blue -->
+  <path d="M 160 420 Q 170 500 200 600 Q 220 720 250 800 Q 280 880 400 880 Q 520 880 550 800 Q 580 720 600 600 Q 630 500 640 420 L 640 400 Q 600 410 580 430 Q 540 450 500 470 Q 460 490 420 500 Q 380 510 340 510 Q 300 510 280 490 Q 260 470 240 440 Q 220 420 200 410 Z" fill="#1746C8" />
+
+  <!-- Sweater neckline -->
+  <path d="M 260 430 Q 280 410 300 420 Q 320 430 340 440 L 340 460 Q 320 445 300 440 Q 280 435 260 440 Z" fill="#1746C8" />
+
+  <!-- Arm / hand resting against cheek -->
+  <path d="M 340 430 Q 380 450 400 500 Q 410 540 390 580 Q 370 610 340 600 Q 310 590 300 560 Q 290 530 300 500 Q 310 470 330 450 Z" fill="#F5F7F4" />
+  <path d="M 390 580 Q 400 600 380 610 Q 360 600 350 580 Q 350 560 360 550 Q 370 540 390 550 Z" fill="#F5F7F4" />
+  <path d="M 380 570 L 400 590 L 380 610 L 360 590 Z" fill="#E9BFD0" />
+
+  <!-- Glasses: thick rectangular -->
+  <path d="M 225 270 Q 235 260 255 260 Q 290 260 305 270 Q 310 285 305 300 Q 290 310 255 310 Q 235 310 225 300 Q 220 285 225 270 Z" fill="none" stroke="#202A42" stroke-width="14" stroke-linejoin="round" />
+  <path d="M 305 270 Q 315 260 335 260 Q 370 260 385 270 Q 390 285 385 300 Q 370 310 335 310 Q 315 310 305 300 Q 300 285 305 270 Z" fill="none" stroke="#202A42" stroke-width="14" stroke-linejoin="round" />
+  <!-- Bridge -->
+  <path d="M 305 275 L 305 295" stroke="#202A42" stroke-width="14" stroke-linecap="round" />
+  <!-- Temples -->
+  <path d="M 225 285 L 205 290" stroke="#202A42" stroke-width="8" stroke-linecap="round" />
+  <path d="M 385 285 L 405 290" stroke="#202A42" stroke-width="8" stroke-linecap="round" />
+
+  <!-- Eyes: calm, thoughtful -->
+  <circle cx="255" cy="285" r="9" fill="#202A42" />
+  <circle cx="355" cy="285" r="9" fill="#202A42" />
+  <circle cx="252" cy="282" r="3" fill="#F5F7F4" />
+  <circle cx="352" cy="282" r="3" fill="#F5F7F4" />
+
+  <!-- Eyebrows -->
+  <path d="M 230 262 Q 255 255 280 262" fill="none" stroke="#1a1a2e" stroke-width="5" stroke-linecap="round" />
+  <path d="M 330 262 Q 355 255 380 262" fill="none" stroke="#1a1a2e" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Nose -->
+  <path d="M 300 290 Q 305 300 300 310" fill="none" stroke="#202A42" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Mouth: calm, subtle -->
+  <path d="M 288 320 Q 300 325 312 320" fill="none" stroke="#202A42" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Cheek blush -->
+  <ellipse cx="235" cy="305" rx="18" ry="12" fill="#E9BFD0" opacity="0.4" />
+  <ellipse cx="325" cy="305" rx="18" ry="12" fill="#E9BFD0" opacity="0.4" />
+
+  <!-- Handwritten labels -->
+  <text x="420" y="460" font-family="cursive, sans-serif" font-size="26" fill="#202A42" style="letter-spacing: 1px;">a curious mind</text>
+  <path d="M 415 465 Q 560 450 580 470" fill="none" stroke="#E9BFD0" stroke-width="3" stroke-linecap="round" />
+
+  <text x="480" y="560" font-family="cursive, sans-serif" font-size="24" fill="#1746C8" style="letter-spacing: 0.5px;">made of ideas</text>
+  <path d="M 475 565 Q 620 540 640 560" fill="none" stroke="#D8A8BE" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Sketch marks / doodles around -->
+  <path d="M 100 300 Q 110 280 130 290 Q 140 300 130 310" fill="none" stroke="#202A42" stroke-width="2" stroke-linecap="round" />
+  <path d="M 700 500 Q 710 480 730 490 Q 740 500 730 510" fill="none" stroke="#202A42" stroke-width="2" stroke-linecap="round" />
+  <path d="M 150 800 Q 160 780 180 790 Q 190 800 180 810" fill="none" stroke="#202A42" stroke-width="2" stroke-linecap="round" />
+  <path d="M 680 820 Q 670 800 650 810 Q 640 820 650 830" fill="none" stroke="#202A42" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Scribbles -->
+  <path d="M 50 150 l 20 -10 l -15 5 l 10 -5 l -5 10" fill="none" stroke="#202A42" stroke-width="2" stroke-linecap="round" />
+  <path d="M 750 750 l -20 10 l 15 -5 l -10 5 l 5 -10" fill="none" stroke="#202A42" stroke-width="2" stroke-linecap="round" />
+
+</svg>

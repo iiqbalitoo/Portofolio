@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="p3Title p3Desc">
+  <title id="p3Title">Placeholder project — Paper cutout</title>
+  <desc id="p3Desc">Placeholder illustration for a cutout-style decorative experiment with handmade texture.</desc>
+  <rect width="600" height="450" fill="#E9BFD0" opacity="0.6" />
+  <path d="M 100 100 L 200 120 L 180 250 L 80 220 Z" fill="#F5F7F4" stroke="#202A42" stroke-width="4" />
+  <path d="M 300 80 L 420 90 L 400 230 L 280 210 Z" fill="#F5F7F4" stroke="#202A42" stroke-width="4" />
+  <path d="M 450 280 L 550 300 L 530 420 L 430 400 Z" fill="#F5F7F4" stroke="#202A42" stroke-width="4" />
+  <circle cx="150" cy="350" r="25" fill="#1746C8" />
+  <circle cx="500" cy="150" r="20" fill="#202A42" />
+  <text x="300" y="415" font-family="cursive" font-size="18" fill="#202A42" text-anchor="middle" font-style="italic">placeholder</text>
+</svg>
