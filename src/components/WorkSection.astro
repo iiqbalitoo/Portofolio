@@ -1,7 +1,9 @@
 ---
 // WorkSection.astro
-// Project cards matching the reference design.
+// Project cards matching the reference HTML.
 import { site } from '../data/site';
+
+const { projects } = site;
 ---
 
 <hr class="rule" />
@@ -15,7 +17,7 @@ import { site } from '../data/site';
     <div class="annotation">A collection<br>of things made ↘</div>
   </div>
 
-  {site.projects.map((project) => (
+  {projects.map((project) => (
     <article class="project-card">
       <button class="preview" type="button" data-project={project.id} aria-label={`Preview ${project.title}`}>
         <img src={project.image} alt={project.title} loading="lazy" decoding="async" width="600" height="400" />

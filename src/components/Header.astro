@@ -1,11 +1,11 @@
 ---
 // Header.astro
-// Masthead matching the reference design: logo, nav, edition.
+// Masthead matching the reference HTML: logo, nav, edition.
 import { site } from '../data/site';
 ---
 
 <header class="masthead">
-  <a href="/top" class="brand" aria-label="Back to top">
+  <a href="#top" class="brand" aria-label={`${site.name} — back to top`}>
     <img class="logo" src="/favicon.svg" alt="Logo" />
   </a>
 

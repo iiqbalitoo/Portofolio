@@ -1,28 +1,30 @@
 ---
 // AboutSection.astro
-// About and contact section matching the reference design.
+// About and contact section matching the reference HTML.
 import { site } from '../data/site';
+
+const { about, contact } = site;
 ---
 
 <hr class="rule" />
 
 <section class="about" id="about">
   <div>
-    <div class="micro">{site.about.eyebrow}</div>
-    <h2 set:html={site.about.title} />
+    <div class="micro">{about.eyebrow}</div>
+    <h2 set:html={about.title} />
   </div>
-  <div class="about-copy">{site.about.copy}</div>
+  <div class="about-copy">{about.copy}</div>
 </section>
 
 <div class="contact" id="contact">
-  <div class="micro">{site.contact.eyebrow}</div>
-  <h2 set:html={site.contact.title} />
-  <button id="hello" type="button">{site.contact.button}</button>
+  <div class="micro">{contact.eyebrow}</div>
+  <h2 set:html={contact.title} />
+  <button id="hello" type="button">{contact.button}</button>
 </div>
 
 <script>
   document.getElementById('hello')?.addEventListener('click', () => {
-    alert('{site.contact.buttonAlert}');
+    alert('{contact.buttonAlert}');
   });
 </script>
 

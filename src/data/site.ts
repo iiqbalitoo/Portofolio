@@ -1,7 +1,8 @@
 /**
  * Central site configuration.
- * Everything a future stage needs to change lives here — not in components.
+ * Edit copy, projects, and links here — components read from this file.
  */
+
 export const site = {
   name: 'Muhammad Iqbal Rizqullah',
   tagline: 'Creating things beyond imagination.',
@@ -41,6 +42,20 @@ export const site = {
   ],
 
   /**
+   * Hero section copy.
+   */
+  hero: {
+    kicker: 'A STUDY OF A CURIOUS MIND',
+    title: 'THINGS<br><span class="outline">IN MY</span><br>HEAD<span class="pink">.</span>',
+    number: '01 /',
+    tagline: 'Creating things<br>beyond imagination.',
+    blurb:
+      'A personal collection of visual experiments, digital things, music and ideas.',
+    sideNote: 'a curious mind ✳',
+    vertical: 'FIGURE / 001 — IQB',
+  },
+
+  /**
    * About section copy.
    */
   about: {
@@ -67,20 +82,6 @@ export const site = {
   footer: {
     left: 'MUHAMMAD IQBAL RIZQULLAH',
     right: 'MADE OF IDEAS, ALWAYS.',
-  },
-
-  /**
-   * Hero section copy.
-   */
-  hero: {
-    kicker: 'A STUDY OF A CURIOUS MIND',
-    title: 'THINGS<br><span class="outline">IN MY</span><br>HEAD<span class="pink">.</span>',
-    number: '01 /',
-    tagline: 'Creating things<br>beyond imagination.',
-    blurb:
-      'A personal collection of visual experiments, digital things, music and ideas.',
-    sideNote: 'a curious mind ✳',
-    vertical: 'FIGURE / 001 — IQB',
   },
 
   /**

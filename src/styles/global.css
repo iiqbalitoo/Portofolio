@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Cobalt Sketchbook — Design tokens (matched to reference design)
+   Muhammad Iqbal Rizqullah — Illustrated Mind
+   Reference target: @d:/iqb_portfolio (1).html
    ========================================================================== */
 
 :root {
@@ -15,9 +16,7 @@
   --radius-sm: 7px;
   --radius-pill: 50px;
 
-  --ease-base: cubic-bezier(0.4, 0, 0.2, 1);
-
-  --transition-base: 0.25s var(--ease-base);
+  --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ==========================================================================
@@ -32,6 +31,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -406,7 +406,7 @@ h1 .outline {
   font: 22px var(--font-sans);
   background: transparent;
   color: var(--blue);
-  transition: color var(--transition-base), border-color var(--transition-base);
+  transition: color 0.25s, border-color 0.25s;
 }
 
 .arrow:hover {

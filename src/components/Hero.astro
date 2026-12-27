@@ -1,19 +1,21 @@
 ---
 // Hero.astro
-// Expressive opening section matching the reference design.
+// Hero section matching the reference HTML.
 import { site } from '../data/site';
+
+const { hero } = site;
 ---
 
 <section class="hero">
   <div class="hero-copy">
-    <div class="kicker">{site.hero.kicker}</div>
+    <div class="kicker">{hero.kicker}</div>
 
-    <h1 set:html={site.hero.title} />
+    <h1 set:html={hero.title} />
 
     <div class="introline">
-      <div class="number">{site.hero.number}</div>
-      <div class="tagline" set:html={site.hero.tagline} />
-      <div class="blurb">{site.hero.blurb}</div>
+      <div class="number">{hero.number}</div>
+      <div class="tagline" set:html={hero.tagline} />
+      <div class="blurb">{hero.blurb}</div>
     </div>
   </div>
 
@@ -26,8 +28,8 @@ import { site } from '../data/site';
       loading="eager"
       decoding="async"
     />
-    <div class="side-note">{site.hero.sideNote}</div>
-    <div class="vertical">{site.hero.vertical}</div>
+    <div class="side-note">{hero.sideNote}</div>
+    <div class="vertical">{hero.vertical}</div>
   </div>
 </section>
 
