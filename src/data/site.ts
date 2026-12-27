@@ -91,7 +91,7 @@ export const site = {
     enabled: true,
     title: 'Mr. Eclectic',
     artist: ' Laufey',
-    src: '/assets/audio/mr-eclectic.mp3',
+    src: '/assets/audio/mr-eclectic.m4a',
   },
 } as const;
 
