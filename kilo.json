@@ -1,0 +1,11 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "figcraft": {
+      "type": "local",
+      "command": ["C:\\Users\\tongi\\AppData\\Local\\Programs\\ArtCraft\\FigCraft\\figcraft-cli.exe", "mcp", "--automation-read-root", "D:\\UPNVJ\\web porto", "--automation-write-root", "D:\\UPNVJ\\web porto"],
+      "enabled": true,
+      "timeout": 30000
+    }
+  }
+}
