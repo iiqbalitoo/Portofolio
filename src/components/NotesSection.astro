@@ -1,0 +1,35 @@
+---
+// NotesSection.astro
+// Personal notes / inspirations with animated cards.
+import { site } from '../data/site';
+
+const { notes } = site;
+---
+
+<hr class="rule" />
+
+<section class="notes reveal" id="notes">
+  <div class="notes-heading">
+    <div>
+      <div class="micro">NOTES & INSPIRATIONS / 004</div>
+      <h2>Notes<span class="pink">.</span></h2>
+    </div>
+    <div class="annotation">Thoughts,<br>music,<br>things I keep ↙</div>
+  </div>
+
+  <div class="notes-grid">
+    {notes.map((note, i) => (
+      <article class={`note-card reveal reveal-delay-${(i % 3) + 1}`} style="--note-color: {note.color};">
+        <div class="note-icon" aria-hidden="true">{note.icon}</div>
+        <div class="note-type">{note.type}</div>
+        <h3 class="note-title">{note.title}</h3>
+        <p class="note-body">{note.body}</p>
+        <div class="note-foot">{note.foot}</div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Layout tokens are defined in global.css. */
+</style>

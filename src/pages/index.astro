@@ -5,22 +5,88 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import WorkSection from '../components/WorkSection.astro';
 import AboutSection from '../components/AboutSection.astro';
+import NotesSection from '../components/NotesSection.astro';
 import Footer from '../components/Footer.astro';
 import ProjectModal from '../components/ProjectModal.astro';
+
+import { site } from '../data/site';
+
+const { doodles } = site;
 ---
 
 <BaseLayout>
   <main id="top">
+    <div class="scroll-progress__track" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <Header />
     <Hero />
     <WorkSection />
     <AboutSection />
+    <NotesSection />
+    <section class="skills reveal" id="skills">
+      <div class="skills-head">
+        <div class="micro">SKILLS & TOOLS / 005</div>
+        <h3>What I use.</h3>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-icon">✏</div>
+          <h4 class="skill-title">Illustration</h4>
+          <div class="skill-level"><div class="skill-level__fill" data-fill="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">◍</div>
+          <h4 class="skill-title">Design</h4>
+          <div class="skill-level"><div class="skill-level__fill" data-fill="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">♨</div>
+          <h4 class="skill-title">Frontend</h4>
+          <div class="skill-level"><div class="skill-level__fill" data-fill="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">♞</div>
+          <h4 class="skill-title">Astro</h4>
+          <div class="skill-level"><div class="skill-level__fill" data-fill="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">♬</div>
+          <h4 class="skill-title">Music</h4>
+          <div class="skill-level"><div class="skill-level__fill" data-fill="75"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">★</div>
+          <h4 class="skill-title">Experiments</h4>
+          <div class="skill-level"><div class="skill-level__fill" data-fill="95"></div></div>
+        </div>
+      </div>
+    </section>
     <Footer />
     <ProjectModal />
+    <div class="doodle-cluster" aria-hidden="true">
+      {doodles.map((doodle) => (
+        <div class="doodle-item" data-doodle={doodle.id}>
+          <span class="doodle-label">{doodle.label}</span>
+          <span class="doodle-msg" style="--doodle-color: {doodle.color};">{doodle.message}</span>
+        </div>
+      ))}
+    </div>
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   </main>
 </BaseLayout>
 
 <script>
+  // Scroll progress bar
+  const scrollProgress = document.querySelector('.scroll-progress') as HTMLElement;
+  const updateProgress = () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    if (scrollProgress) scrollProgress.style.width = scrolled + '%';
+  };
+  window.addEventListener('scroll', updateProgress);
+
   // Scroll-triggered reveal animations
   const observer = new IntersectionObserver(
     (entries) => {
@@ -35,25 +101,82 @@ import ProjectModal from '../components/ProjectModal.astro';
 
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
+  // Skills fill animation on scroll
+  const skillObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const fill = entry.target.querySelector('.skill-level__fill') as HTMLElement;
+          if (fill) {
+            const pct = fill.dataset.fill;
+            fill.style.width = pct + '%';
+            fill.classList.add('filled');
+          }
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  document.querySelectorAll('.skill-item').forEach((el) => skillObserver.observe(el));
+
   // Floating decorative elements
-  document.querySelectorAll('.float').forEach((el, i) => {
-    (el as HTMLElement).style.animationDelay = `${i * 0.5}s`;
+  document.querySelectorAll('.float').forEach((el) => {
+    (el as HTMLElement).style.animationDelay = `${Math.random() * 2}s`;
   });
 
   // Staggered card entrance
-  document.querySelectorAll('.project-card').forEach((card, i) => {
+  document.querySelectorAll('.project-card, .note-card, .value-card').forEach((card) => {
+    const i = Array.from(card.parentElement?.children ?? []).indexOf(card);
     (card as HTMLElement).style.animationDelay = `${i * 0.15}s`;
     card.classList.add('card-entrance');
   });
 
   // Interactive doodle messages
   document.querySelectorAll('[data-doodle]').forEach((doodle) => {
-    doodle.addEventListener('click', () => {
-      const msg = doodle.nextElementSibling as HTMLElement;
+    doodle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const msg = doodle.nextElementSibling;
       if (msg && msg.classList.contains('doodle-msg')) {
         msg.classList.toggle('show');
         setTimeout(() => msg.classList.remove('show'), 3000);
       }
     });
   });
+
+  document.querySelectorAll('[data-doodle]').forEach((doodle) => {
+    doodle.addEventListener('keydown', (e) => {
+      const ev = e as KeyboardEvent;
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        e.preventDefault();
+        doodle.dispatchEvent(new MouseEvent('click'));
+      }
+    });
+  });
+
+  // Custom cursor
+  const cursor = document.getElementById('custom-cursor');
+  const dot = document.getElementById('cursor-dot');
+
+  if (cursor && dot && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+    });
+
+    const hoverables = document.querySelectorAll('a, button, .preview, .arrow, [data-doodle], .skill-item');
+    hoverables.forEach((el) => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+    });
+
+    document.addEventListener('mousedown', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(0.8)';
+    });
+    document.addEventListener('mouseup', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+  }
 </script>

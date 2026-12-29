@@ -1,6 +1,6 @@
 ---
 // AboutSection.astro
-// About and contact section matching the reference HTML.
+// About, values, and contact section matching the reference HTML.
 import { site } from '../data/site';
 
 const { about, contact } = site;
@@ -14,6 +14,22 @@ const { about, contact } = site;
     <h2 set:html={about.title} />
   </div>
   <div class="about-copy">{about.copy}</div>
+</section>
+
+<section class="values reveal" id="values">
+  <div class="values-head">
+    <div class="micro">WHAT I CARE ABOUT / 003</div>
+    <h3>Behind the work.</h3>
+  </div>
+  <div class="values-grid">
+    {about.values.map((value) => (
+      <article class="value-card reveal">
+        <div class="value-icon">✳</div>
+        <h4 class="value-title">{value.title}</h4>
+        <p class="value-body">{value.body}</p>
+      </article>
+    ))}
+  </div>
 </section>
 
 <div class="contact reveal" id="contact">
