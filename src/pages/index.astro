@@ -19,3 +19,41 @@ import ProjectModal from '../components/ProjectModal.astro';
     <ProjectModal />
   </main>
 </BaseLayout>
+
+<script>
+  // Scroll-triggered reveal animations
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+  );
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  // Floating decorative elements
+  document.querySelectorAll('.float').forEach((el, i) => {
+    (el as HTMLElement).style.animationDelay = `${i * 0.5}s`;
+  });
+
+  // Staggered card entrance
+  document.querySelectorAll('.project-card').forEach((card, i) => {
+    (card as HTMLElement).style.animationDelay = `${i * 0.15}s`;
+    card.classList.add('card-entrance');
+  });
+
+  // Interactive doodle messages
+  document.querySelectorAll('[data-doodle]').forEach((doodle) => {
+    doodle.addEventListener('click', () => {
+      const msg = doodle.nextElementSibling as HTMLElement;
+      if (msg && msg.classList.contains('doodle-msg')) {
+        msg.classList.toggle('show');
+        setTimeout(() => msg.classList.remove('show'), 3000);
+      }
+    });
+  });
+</script>

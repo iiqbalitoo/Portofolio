@@ -6,9 +6,9 @@ import { site } from '../data/site';
 const { hero } = site;
 ---
 
-<section class="hero">
+<section class="hero reveal">
   <div class="hero-copy">
-    <div class="kicker">{hero.kicker}</div>
+    <div class="kicker float">{hero.kicker}</div>
 
     <h1 set:html={hero.title} />
 
@@ -19,7 +19,7 @@ const { hero } = site;
     </div>
   </div>
 
-  <div class="portrait">
+  <div class="portrait float">
     <img
       src="/assets/images/character-illustration.png"
       alt="Illustrated portrait of Muhammad Iqbal Rizqullah"
