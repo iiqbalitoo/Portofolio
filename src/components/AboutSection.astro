@@ -1,6 +1,6 @@
 ---
 // AboutSection.astro
-// About, values, and contact section matching the reference HTML.
+// About, values, and contact section with scroll-reveal circles and scribbles (P1).
 import { site } from '../data/site';
 
 const { about, contact } = site;
@@ -14,6 +14,14 @@ const { about, contact } = site;
     <h2 set:html={about.title} />
   </div>
   <div class="about-copy">{about.copy}</div>
+  <div class="about-scribble" aria-hidden="true">
+    <svg class="scribble__circle" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="264" stroke-dashoffset="264" />
+    </svg>
+    <svg class="scribble__line" viewBox="0 0 200 60" preserveAspectRatio="none">
+      <path d="M10 45 Q60 5 120 45 T 200 45" fill="none" stroke="var(--pink)" stroke-width="2" stroke-dasharray="400" stroke-dashoffset="400" />
+    </svg>
+  </div>
 </section>
 
 <section class="values reveal" id="values">
@@ -35,15 +43,188 @@ const { about, contact } = site;
 <div class="contact reveal" id="contact">
   <div class="micro">{contact.eyebrow}</div>
   <h2 set:html={contact.title} />
-  <button id="hello" type="button">{contact.button}</button>
+  <button id="envelope" type="button" class="envelope" aria-label="Buka amplop kontak">
+    <span class="envelope__flap"></span>
+    <span class="envelope__body">
+      <span class="envelope__letter">✉</span>
+    </span>
+  </button>
+  <div id="contact-reveal" class="contact__reveal" aria-hidden="true">
+    <p class="contact__email">{contact.email}</p>
+    <p class="contact__hint">Kirim ide atau kerjasama ke alamat di atas.</p>
+  </div>
 </div>
 
 <script>
-  document.getElementById('hello')?.addEventListener('click', () => {
-    alert('{contact.buttonAlert}');
-  });
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Animate SVG scribbles when About enters viewport
+  const circle = document.querySelector('.scribble__circle circle');
+  const line = document.querySelector('.scribble__line path');
+
+  if (circle && line) {
+    gsap.to(circle, {
+      strokeDashoffset: 0,
+      duration: 1.2,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: '#about', start: 'top 80%', toggleActions: 'play none none none' },
+    });
+    gsap.to(line, {
+      strokeDashoffset: 0,
+      duration: 1.2,
+      ease: 'power2.out',
+      delay: 0.2,
+      scrollTrigger: { trigger: '#about', start: 'top 80%', toggleActions: 'play none none none' },
+    });
+  }
+
+  // Contact envelope open/close (P1)
+  const envelope = document.getElementById('envelope');
+  const reveal = document.getElementById('contact-reveal');
+  let opened = false;
+
+  if (envelope && reveal) {
+    envelope.addEventListener('click', () => {
+      opened = !opened;
+      if (opened) {
+        gsap.to(envelope.querySelector('.envelope__flap'), {
+          rotateX: 180,
+          duration: 0.5,
+          ease: 'back.out(1.7)',
+        });
+        gsap.to(reveal, {
+          opacity: 1,
+          height: 'auto',
+          duration: 0.4,
+          ease: 'power2.out',
+        });
+        reveal.setAttribute('aria-hidden', 'false');
+        envelope.setAttribute('aria-expanded', 'true');
+      } else {
+        gsap.to(envelope.querySelector('.envelope__flap'), {
+          rotateX: 0,
+          duration: 0.5,
+          ease: 'power2.inOut',
+        });
+        gsap.to(reveal, {
+          opacity: 0,
+          height: 0,
+          duration: 0.3,
+          ease: 'power2.inOut',
+        });
+        reveal.setAttribute('aria-hidden', 'true');
+        envelope.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 </script>
 
 <style>
-  /* Layout tokens are defined in global.css. */
+  .about-scribble {
+    position: relative;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 24px 0;
+  }
+
+  .scribble__circle,
+  .scribble__line {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .scribble__circle {
+    top: 0;
+    left: 0;
+  }
+
+  .scribble__line {
+    top: 40px;
+    left: 0;
+  }
+
+  .envelope {
+    position: relative;
+    width: 150px;
+    height: 90px;
+    background: var(--blue);
+    border-radius: 6px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    margin: 16px auto 0;
+    transition: transform 0.2s;
+  }
+
+  .envelope:hover {
+    transform: scale(1.05);
+    background: var(--ink);
+  }
+
+  .envelope__flap {
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    border-radius: 6px;
+    clip-path: polygon(0 0, 100% 0, 50% 70%, 0 0);
+    transform-origin: top;
+    transform: rotateX(0);
+    backface-visibility: hidden;
+    transition: transform 0.5s ease;
+    z-index: 2;
+  }
+
+  .envelope__body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    color: #fff;
+  }
+
+  .envelope__letter {
+    mix-blend-mode: difference;
+  }
+
+  .contact__reveal {
+    text-align: center;
+    margin-top: 14px;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transition: opacity 0.3s;
+  }
+
+  .contact__email {
+    font: 700 14px var(--font-sans);
+    letter-spacing: 1px;
+    color: var(--blue);
+    margin: 0 0 4px;
+  }
+
+  .contact__hint {
+    font: 11px var(--font-sans);
+    color: rgba(20, 47, 120, 0.6);
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .about-scribble {
+      height: 90px;
+    }
+    .envelope {
+      width: 130px;
+      height: 78px;
+    }
+  }
 </style>

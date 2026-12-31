@@ -61,6 +61,7 @@
       if (!p) return;
       modalTitle.textContent = p.title;
       modalDesc.textContent = p.desc;
+      modalDesc.style.whiteSpace = 'pre-wrap';
       modalImage.src = p.image;
       modalLink.href = p.url;
       modal.classList.add('show');

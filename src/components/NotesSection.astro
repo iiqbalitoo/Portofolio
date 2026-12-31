@@ -1,6 +1,6 @@
 ---
 // NotesSection.astro
-// Personal notes / inspirations with animated cards.
+// Sticky notes / inspirations (P1).
 import { site } from '../data/site';
 
 const { notes } = site;
@@ -20,6 +20,7 @@ const { notes } = site;
   <div class="notes-grid">
     {notes.map((note, i) => (
       <article class={`note-card reveal reveal-delay-${(i % 3) + 1}`} style="--note-color: {note.color};">
+        <div class="note__tape" aria-hidden="true"></div>
         <div class="note-icon" aria-hidden="true">{note.icon}</div>
         <div class="note-type">{note.type}</div>
         <h3 class="note-title">{note.title}</h3>
@@ -30,6 +31,103 @@ const { notes } = site;
   </div>
 </section>
 
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Sticky-notes tilt + staggered entrance already via reveal classes.
+  // Add subtle random tilt on each note for sticker feel.
+  document.querySelectorAll('.note-card').forEach((card) => {
+    const rx = (Math.random() - 0.5) * 3;
+    const ry = (Math.random() - 0.5) * 3;
+    gsap.set(card, { rotation: rx, transformOrigin: 'center center' });
+  });
+</script>
+
 <style>
-  /* Layout tokens are defined in global.css. */
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .note-card {
+    position: relative;
+    background: #fff7e6;
+    border: 1.5px solid var(--blue);
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 5px 5px 0 rgba(20, 47, 120, 0.15);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    will-change: transform;
+  }
+
+  .note-card:hover {
+    transform: rotate(2deg) scale(1.03);
+    box-shadow: 7px 7px 0 var(--note-color);
+    border-color: var(--note-color);
+    z-index: 5;
+  }
+
+  .note__tape {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    width: 44px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+    transform: rotate(-8deg);
+  }
+
+  .note-icon {
+    font-size: 30px;
+    color: var(--note-color);
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+
+  .note-type {
+    font: 700 10px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--note-color);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .note-title {
+    font-size: 20px;
+    color: var(--blue);
+    margin: 0 0 10px;
+    line-height: 1.15;
+  }
+
+  .note-body {
+    font: 13px/1.5 var(--font-sans);
+    color: var(--blue);
+    margin: 0 0 14px;
+  }
+
+  .note-foot {
+    font: 700 11px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--note-color);
+  }
+
+  @media (max-width: 1024px) {
+    .notes-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .notes-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
 </style>

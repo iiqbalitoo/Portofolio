@@ -907,9 +907,36 @@ h1 .outline {
   transform: translate(-50%, -50%);
 }
 
+/* Pencil cursor with blue trail (desktop only) */
+.pencil-trail {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--blue);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+.trail-dot {
+  position: fixed;
+  border-radius: 50%;
+  background: var(--blue);
+  pointer-events: none;
+  z-index: 9997;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
 @media (pointer: coarse) {
   .custom-cursor,
-  .cursor-dot {
+  .cursor-dot,
+  .pencil-trail,
+  .trail-dot {
     display: none;
   }
 }

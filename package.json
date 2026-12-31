@@ -18,7 +18,9 @@
     "@fontsource-variable/playfair-display": "^6.0.1",
     "@fontsource/instrument-serif": "^6.0.0",
     "@fontsource/space-mono": "^6.0.1",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "gsap": "^3.15.1",
+    "howler": "^2.2.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

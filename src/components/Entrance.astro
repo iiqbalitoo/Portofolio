@@ -1,0 +1,265 @@
+---
+// Entrance.astro
+// Full-screen sketchbook entrance with line-draw illustration and music choice.
+// P0 per PRD: pembuka dengan ilustrasi + tombol musik.
+import { site } from '../data/site';
+
+const { entrance } = site;
+---
+
+<div
+  class="entrance"
+  id="entrance"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="entrance-title"
+>
+  <div class="entrance__overlay" aria-hidden="true"></div>
+  <div class="entrance__content">
+    <div class="entrance__kicker">{entrance.kicker}</div>
+    <h1 id="entrance-title" class="entrance__title" set:html={entrance.title} />
+    <p class="entrance__blurb">{entrance.blurb}</p>
+
+    <div class="entrance__illustration" aria-hidden="true">
+      <img
+        src="/assets/images/character-illustration.png"
+        alt=""
+        width="400"
+        height="450"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="entrance__lines" aria-hidden="true"></div>
+    </div>
+
+    <div class="entrance__buttons">
+      <button class="entrance__btn entrance__btn--music" type="button" data-music="on">
+        {entrance.withMusic}
+      </button>
+      <button class="entrance__btn entrance__btn--silent" type="button" data-music="off">
+        {entrance.withoutMusic}
+      </button>
+    </div>
+  </div>
+  <button class="entrance__skip" type="button" aria-label="Lewati pembuka">Lewati ↗</button>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const entrance = document.getElementById('entrance');
+  const skipBtn = document.querySelector('.entrance__skip');
+  const btnMusic = document.querySelector('[data-music="on"]');
+  const btnSilent = document.querySelector('[data-music="off"]');
+  const lines = document.querySelector('.entrance__lines');
+
+  if (!entrance) {
+    // nothing to do
+  } else {
+    // Line-draw animation for the illustration (SVG-like reveal using GSAP)
+    if (lines && gsap) {
+      gsap.fromTo(
+        lines,
+        { strokeDasharray: 1000, strokeDashoffset: 1000 },
+        {
+          strokeDashoffset: 0,
+          duration: 2,
+          ease: 'power2.inOut',
+          delay: 0.5,
+        }
+      );
+    }
+
+    function enter(withMusic) {
+      // Remember preference
+      localStorage.setItem('iqbal:entrance', 'done');
+      localStorage.setItem('iqbal:music', withMusic === 'on' ? 'on' : 'off');
+
+      gsap.to(entrance, {
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          entrance.style.display = 'none';
+          document.body.style.overflow = '';
+          if (withMusic === 'on') {
+            window.dispatchEvent(new CustomEvent('iqbal:music:play'));
+          }
+        },
+      });
+    }
+
+    btnMusic?.addEventListener('click', () => enter('on'));
+    btnSilent?.addEventListener('click', () => enter('off'));
+    skipBtn?.addEventListener('click', () => enter('off'));
+
+    // Auto-skip if already seen
+    if (localStorage.getItem('iqbal:entrance') === 'done') {
+      entrance.style.display = 'none';
+      document.body.style.overflow = '';
+      const pref = localStorage.getItem('iqbal:music');
+      if (pref === 'on') {
+        window.dispatchEvent(new CustomEvent('iqbal:music:play'));
+      }
+    }
+  }
+</script>
+
+<style>
+  .entrance {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: var(--paper);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    color: var(--blue);
+    overflow: hidden;
+  }
+
+  .entrance[style*="display: none"] {
+    display: none !important;
+  }
+
+  .entrance__overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(220, 229, 247, 0.6) 0%, var(--paper) 70%);
+  }
+
+  .entrance__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 700px;
+    padding: 40px 20px;
+  }
+
+  .entrance__kicker {
+    font: 700 11px var(--font-sans);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .entrance__title {
+    font-size: clamp(40px, 10vw, 96px);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    margin: 0 0 16px;
+    text-transform: uppercase;
+  }
+
+  .entrance__title .pink {
+    color: var(--pink);
+  }
+
+  .entrance__blurb {
+    font: 13px/1.5 var(--font-sans);
+    color: var(--blue);
+    max-width: 420px;
+    margin: 0 auto 32px;
+    border-left: 1px solid var(--blue);
+    padding-left: 18px;
+    text-align: left;
+  }
+
+  .entrance__illustration {
+    position: relative;
+    display: inline-block;
+    width: min(320px, 80vw);
+    height: min(360px, 80vw);
+    margin: 32px 0;
+  }
+
+  .entrance__illustration img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: saturate(0.95);
+    opacity: 0.6;
+    mix-blend-mode: multiply;
+  }
+
+  .entrance__lines {
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    mask-image: none;
+    /* placeholder line-draw target; animated via GSAP stroke on an inline SVG would go here */
+  }
+
+  .entrance__buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .entrance__btn {
+    font: 700 13px var(--font-sans);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 26px;
+    border: 2px solid var(--blue);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    color: var(--blue);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+  }
+
+  .entrance__btn:hover {
+    background: var(--blue);
+    color: var(--paper);
+    box-shadow: 5px 5px 0 var(--pink);
+    transform: translateY(-2px);
+  }
+
+  .entrance__btn--music {
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+
+  .entrance__btn--music:hover {
+    background: var(--pink);
+    color: #fff;
+    box-shadow: 5px 5px 0 var(--blue);
+  }
+
+  .entrance__skip {
+    position: absolute;
+    bottom: 28px;
+    right: 28px;
+    z-index: 3;
+    font: 700 10px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    border-radius: var(--radius-pill);
+    padding: 8px 14px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .entrance__skip:hover {
+    background: var(--blue);
+    color: var(--paper);
+  }
+
+  @media (max-width: 760px) {
+    .entrance__title {
+      font-size: clamp(32px, 12vw, 64px);
+    }
+    .entrance__illustration {
+      width: min(260px, 90vw);
+      height: min(290px, 90vw);
+    }
+  }
+</style>

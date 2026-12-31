@@ -8,6 +8,7 @@ import AboutSection from '../components/AboutSection.astro';
 import NotesSection from '../components/NotesSection.astro';
 import Footer from '../components/Footer.astro';
 import ProjectModal from '../components/ProjectModal.astro';
+import Entrance from '../components/Entrance.astro';
 
 import { site } from '../data/site';
 
@@ -16,6 +17,7 @@ const { doodles } = site;
 
 <BaseLayout>
   <main id="top">
+    <Entrance />
     <div class="scroll-progress__track" aria-hidden="true"></div>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="marquee" aria-hidden="true">
@@ -81,6 +83,7 @@ const { doodles } = site;
     </div>
     <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
     <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="pencil-trail" id="pencil-trail" aria-hidden="true"></div>
   </main>
 </BaseLayout>
 
@@ -185,6 +188,41 @@ const { doodles } = site;
     });
     document.addEventListener('mouseup', () => {
       cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+  }
+
+  // Pencil cursor with blue trail (desktop only, P2)
+  const pencilCursor = document.getElementById('pencil-trail');
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  if (pencilCursor && isFinePointer) {
+    const trail = [];
+    const maxTrail = 25;
+
+    document.addEventListener('mousemove', (e) => {
+      trail.push({ x: e.clientX, y: e.clientY });
+      if (trail.length > maxTrail) trail.shift();
+
+      pencilCursor.style.left = e.clientX + 'px';
+      pencilCursor.style.top = e.clientY + 'px';
+
+      // Update trail dots
+      let dots = '';
+      trail.forEach((p, i) => {
+        const opacity = i / maxTrail;
+        const size = 4 * opacity;
+        dots += `<div class="trail-dot" style="left:${p.x}px;top:${p.y}px;width:${size}px;height:${size}px;opacity:${opacity}"></div>`;
+      });
+      pencilCursor.innerHTML = dots;
+    });
+
+    // Hide pencil cursor when not moving briefly
+    let hideTimer;
+    document.addEventListener('mousemove', () => {
+      pencilCursor.style.opacity = '1';
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        pencilCursor.style.opacity = '0.35';
+      }, 800);
     });
   }
 </script>

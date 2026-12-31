@@ -1,6 +1,7 @@
 ---
 // WorkSection.astro
-// Project cards matching the reference HTML.
+// Polaroid project cards: draggable (desktop), tap (mobile), click opens detail.
+// P0 per PRD: kartu polaroid, bisa di-drag, klik membuka detail.
 import { site } from '../data/site';
 
 const { projects } = site;
@@ -17,23 +18,215 @@ const { projects } = site;
     <div class="annotation">A collection<br>of things made ↘</div>
   </div>
 
-  {projects.map((project) => (
-    <article class="project-card reveal reveal-delay-1">
-      <button class="preview" type="button" data-project={project.id} aria-label={`Preview ${project.title}`}>
-        <img src={project.image} alt={project.title} loading="lazy" decoding="async" width="600" height="400" />
-      </button>
-      <div class="project-title">
-        <span>{project.title}</span>
-        <button class="arrow" type="button" data-project={project.id} aria-label={`Open project details for ${project.title}`}>↗</button>
-      </div>
-      <div class="caption">{project.caption}</div>
-      <div class="project-info" id={`info-${project.id}`}>
-        {project.desc} <a href={project.url} target="_blank" rel="noreferrer">Visit website ↗</a>
-      </div>
-    </article>
-  ))}
+  <div class="polaroid-stack" id="polaroid-stack">
+    {projects.map((project) => (
+      <article class="polaroid-card reveal" data-project={project.id}>
+        <div class="polaroid__photo">
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            decoding="async"
+            width="400"
+            height="300"
+          />
+        </div>
+        <div class="polaroid__body">
+          <h3 class="polaroid__title">{project.title}</h3>
+          <p class="polaroid__caption">{project.caption}</p>
+          <p class="polaroid__hint">Klik untuk detail ↗</p>
+        </div>
+      </article>
+    ))}
+  </div>
 </section>
 
+<script>
+  import { gsap } from 'gsap';
+  import { Draggable } from 'gsap/Draggable';
+  gsap.registerPlugin(Draggable);
+
+  const stack = document.getElementById('polaroid-stack');
+  const cards = document.querySelectorAll('.polaroid-card');
+  const isDesktop = window.matchMedia('(pointer: fine)').matches;
+
+  // Stagger entrance
+  gsap.fromTo(
+    cards,
+    { y: 60, opacity: 0, rotation: () => (Math.random() - 0.5) * 6 },
+    {
+      y: 0,
+      opacity: 1,
+      rotation: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      stagger: 0.12,
+    }
+  );
+
+  // Draggable polaroids (desktop only)
+  if (isDesktop && Draggable && stack) {
+    Draggable.create(cards, {
+      type: 'x,y',
+      edgeResistance: 0.65,
+      inertia: true,
+      onDragStart: (evt) => {
+        const card = evt.target;
+        gsap.to(card, { zIndex: 100, scale: 1.05, duration: 0.2 });
+        card.style.cursor = 'grabbing';
+      },
+      onDragEnd: (evt) => {
+        const card = evt.target;
+        gsap.to(card, {
+          zIndex: '',
+          scale: 1,
+          rotation: 0,
+          x: 0,
+          y: 0,
+          duration: 0.5,
+          ease: 'elastic.out(1, 0.6)',
+        });
+        card.style.cursor = 'grab';
+      },
+    });
+    cards.forEach((card) => {
+      card.style.cursor = 'grab';
+    });
+  }
+
+  // Click card -> open modal detail
+  const modal = document.getElementById('modal');
+  if (modal) {
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-description');
+    const modalImage = document.getElementById('modal-image');
+    const modalLink = document.getElementById('modal-link');
+    const closeBtn = document.getElementById('close');
+
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        const id = card.dataset.project;
+        const p = projects.find((x) => x.id === id);
+        if (!p) return;
+        if (modalTitle) modalTitle.textContent = p.title;
+        if (modalDesc) modalDesc.textContent = `${p.desc}
+
+Masalah: ${p.problem}
+
+Peran: ${p.role}
+
+Tools: ${p.tools}
+
+Hasil: ${p.outcome}`;
+        if (modalImage) modalImage.src = p.image;
+        if (modalLink) modalLink.href = p.url;
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    });
+
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    });
+  }
+</script>
+
 <style>
-  /* Layout tokens are defined in global.css. */
+  .project-heading {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 10px;
+  }
+
+  .polaroid-stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+    align-items: start;
+    padding: 10px 0;
+  }
+
+  .polaroid-card {
+    position: relative;
+    background: #fff;
+    border: 1.5px solid var(--blue);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 var(--blue);
+    padding: 14px 14px 22px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    z-index: 1;
+    touch-action: none;
+    will-change: transform;
+  }
+
+  .polaroid-card:hover {
+    border-color: var(--pink);
+    box-shadow: 6px 6px 0 var(--pink);
+  }
+
+  .polaroid__photo {
+    height: 180px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+    transform: rotate((Math.random() - 0.5) * 2.5deg);
+  }
+
+  .polaroid__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .polaroid__body {
+    text-align: left;
+  }
+
+  .polaroid__title {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: -0.5px;
+    color: var(--blue);
+    margin: 0 0 4px;
+  }
+
+  .polaroid__caption {
+    font: 12px var(--font-sans);
+    letter-spacing: 0.25px;
+    color: var(--blue);
+    margin: 0 0 10px;
+  }
+
+  .polaroid__hint {
+    font: 700 11px var(--font-sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .polaroid-stack {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .polaroid__photo {
+      height: 150px;
+    }
+  }
 </style>

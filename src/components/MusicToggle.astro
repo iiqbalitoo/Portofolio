@@ -1,6 +1,7 @@
 ---
 // MusicToggle.astro
-// Optional, user-triggered audio control. Never autoplay.
+// Howler.js background music control. Never autoplay. User must click.
+// P0 per PRD: play/pause, volume 30%, fade in 1s, pause saat tab tidak aktif, simpan preferensi mute.
 import { site } from '../data/site';
 
 const { music } = site;
@@ -17,47 +18,102 @@ if (!music?.enabled) {
       aria-pressed="false"
       aria-label="Toggle background music"
       type="button"
+      data-state="off"
     >
       <span class="music-toggle__icon" aria-hidden="true">♪</span>
       <span class="music-toggle__label">music</span>
     </button>
 
-    <script>
-      (() => {
-        const toggle = document.getElementById('music-toggle');
-        if (!toggle) return;
+    <script type="module">
+      import { Howl, Howler } from 'howler';
 
-        let audio: HTMLAudioElement | null = null;
-        let playing = false;
+      const toggle = document.getElementById('music-toggle');
 
-        toggle.addEventListener('click', () => {
-          if (!playing) {
-            if (!audio) {
-              audio = new Audio('{music.src}');
-              audio.loop = true;
-              audio.volume = 0.5;
-            }
+      const { music } = site;
 
-            audio
-              .play()
-              .then(() => {
-                playing = true;
-                toggle.setAttribute('aria-pressed', 'true');
-                toggle.classList.add('music-toggle--on');
-              })
-              .catch((err: unknown) => {
-                console.warn('Audio playback failed:', err);
-              });
-          } else {
-            if (audio) {
-              audio.pause();
-            }
-            playing = false;
-            toggle.setAttribute('aria-pressed', 'false');
-            toggle.classList.remove('music-toggle--on');
-          }
+      let sound = null;
+      let playing = false;
+      const vol = music.volume ?? 0.3;
+
+      function isMuted() {
+        return localStorage.getItem('iqbal:music-muted') === 'true';
+      }
+
+      // Apply saved mute preference
+      Howler.mute(isMuted());
+
+      function createSound() {
+        if (sound) return sound;
+        sound = new Howl({
+          src: [music.src],
+          loop: true,
+          volume: 0,
+          html5: true,
         });
-      })();
+        return sound;
+      }
+
+      function fadeIn(howl, toVol, sec) {
+        const start = performance.now();
+        const target = toVol;
+        const dur = sec * 1000;
+        function step(now) {
+          const t = Math.min((now - start) / dur, 1);
+          const ease = 1 - Math.pow(1 - t, 3);
+          howl.volume(ease * target);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function playMusic() {
+        if (!toggle) return;
+        if (!sound) createSound();
+        sound.play();
+        fadeIn(sound, vol, music.fadeInSec || 1);
+        playing = true;
+        toggle.setAttribute('aria-pressed', 'true');
+        toggle.dataset.state = 'on';
+        localStorage.removeItem('iqbal:music-muted');
+        Howler.mute(false);
+      }
+
+      function pauseMusic() {
+        if (!toggle) return;
+        if (sound) sound.pause();
+        playing = false;
+        toggle.setAttribute('aria-pressed', 'false');
+        toggle.dataset.state = 'off';
+      }
+
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+        if (isMuted()) {
+          localStorage.removeItem('iqbal:music-muted');
+          Howler.mute(false);
+          playMusic();
+        } else if (!playing) {
+          playMusic();
+        } else {
+          pauseMusic();
+          localStorage.setItem('iqbal:music-muted', 'true');
+        }
+      });
+      }
+
+      window.addEventListener('iqbal:music:play', () => {
+        if (isMuted()) return;
+        playMusic();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!sound || !playing) return;
+        if (document.hidden) {
+          sound.pause();
+        } else if (!isMuted()) {
+          sound.play();
+        }
+      });
     </script>
 
     <style>
@@ -91,11 +147,11 @@ if (!music?.enabled) {
         outline: 3px solid var(--blue);
         outline-offset: 3px;
       }
-      .music-toggle--on .music-toggle__icon::after {
+      .music-toggle[data-state="on"] .music-toggle__icon::after {
         content: ' pause';
         opacity: 0.8;
       }
-      .music-toggle--on .music-toggle__label {
+      .music-toggle[data-state="on"] .music-toggle__label {
         opacity: 0.6;
       }
     </style>
